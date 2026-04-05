@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IP Subnet Calculator | Enterprise Network Tool</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap");
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family:
+          "Inter",
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        background: #f1f5f9;
+        color: #1e293b;
+      }
+
+      /* Professional Card Design */
+      .pro-card {
+        background: #ffffff;
+        border-radius: 12px;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        transition: all 0.2s ease;
+      }
+
+      .pro-card:hover {
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        border-color: #cbd5e1;
+      }
+
+      /* Input Fields */
+      .input-field {
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        color: #1e293b;
+        border-radius: 8px;
+        padding: 0.625rem 0.875rem;
+        transition: all 0.2s ease;
+        font-family: "Courier New", monospace;
+        font-size: 0.95rem;
+        width: 100%;
+      }
+
+      .input-field:focus {
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        outline: none;
+      }
+
+      .input-field::placeholder {
+        color: #94a3b8;
+      }
+
+      /* Button Styles - Professional */
+      .btn-primary {
+        background: #3b82f6;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 0.625rem 1.25rem;
+        font-weight: 500;
+        font-size: 0.875rem;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        white-space: nowrap;
+      }
+
+      .btn-primary:hover {
+        background: #2563eb;
+        transform: translateY(-1px);
+      }
+
+      .btn-primary:active {
+        transform: translateY(0);
+      }
+
+      .btn-secondary {
+        background: #64748b;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 0.625rem 1.25rem;
+        font-weight: 500;
+        font-size: 0.875rem;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        white-space: nowrap;
+      }
+
+      .btn-secondary:hover {
+        background: #475569;
+      }
+
+      .btn-success {
+        background: #10b981;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 0.625rem 1.25rem;
+        font-weight: 500;
+        font-size: 0.875rem;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .btn-success:hover {
+        background: #059669;
+      }
+
+      /* Stat Cards */
+      .stat-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 1.25rem;
+        text-align: center;
+        transition: all 0.2s ease;
+      }
+
+      .stat-card:hover {
+        border-color: #cbd5e1;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      }
+
+      .stat-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 0.75rem;
+      }
+
+      /* Result Cards */
+      .result-item {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 1rem;
+        transition: all 0.2s ease;
+      }
+
+      .result-item:hover {
+        background: #f1f5f9;
+        border-color: #cbd5e1;
+      }
+
+      .result-label {
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: #64748b;
+        margin-bottom: 0.5rem;
+      }
+
+      .result-value {
+        font-size: 1.125rem;
+        font-weight: 600;
+        font-family: "Courier New", monospace;
+        color: #1e293b;
+      }
+
+      /* Binary Box */
+      .binary-box {
+        background: #0f172a;
+        color: #10b981;
+        font-family: "Courier New", monospace;
+        font-size: 0.8125rem;
+        padding: 1rem;
+        border-radius: 8px;
+        overflow-x: auto;
+        letter-spacing: 0.5px;
+      }
+
+      /* Tab Styles */
+      .tab-btn {
+        padding: 0.625rem 1.25rem;
+        border-radius: 8px;
+        font-weight: 500;
+        font-size: 0.875rem;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        border: 1px solid transparent;
+      }
+
+      .tab-active {
+        background: #3b82f6;
+        color: white;
+        border-color: #3b82f6;
+      }
+
+      .tab-inactive {
+        background: #ffffff;
+        color: #475569;
+        border-color: #e2e8f0;
+      }
+
+      .tab-inactive:hover {
+        background: #f8fafc;
+        border-color: #cbd5e1;
+      }
+
+      /* Table Styles */
+      .data-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.875rem;
+      }
+
+      .data-table thead {
+        background: #f8fafc;
+        border-bottom: 1px solid #e2e8f0;
+      }
+
+      .data-table th {
+        padding: 0.875rem 1rem;
+        text-align: left;
+        font-weight: 600;
+        color: #475569;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .data-table td {
+        padding: 0.875rem 1rem;
+        border-bottom: 1px solid #f1f5f9;
+        color: #334155;
+        font-family: "Courier New", monospace;
+        font-size: 0.8125rem;
+      }
+
+      .data-table tbody tr:hover {
+        background: #f8fafc;
+      }
+
+      /* Badge */
+      .badge {
+        display: inline-block;
+        padding: 0.25rem 0.75rem;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 600;
+      }
+
+      .badge-private {
+        background: #dcfce7;
+        color: #166534;
+      }
+
+      .badge-public {
+        background: #dbeafe;
+        color: #1e40af;
+      }
+
+      /* Header */
+      .header {
+        border-bottom: 1px solid #e2e8f0;
+        background: #ffffff;
+      }
+
+      /* Notification */
+      .notification {
+        position: fixed;
+        top: 24px;
+        right: 24px;
+        padding: 0.875rem 1.25rem;
+        border-radius: 10px;
+        background: #ffffff;
+        border-left: 3px solid;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        z-index: 1000;
+        animation: slideIn 0.3s ease-out;
+        font-size: 0.875rem;
+        font-weight: 500;
+      }
+
+      @keyframes slideIn {
+        from {
+          transform: translateX(100%);
+          opacity: 0;
+        }
+        to {
+          transform: translateX(0);
+          opacity: 1;
+        }
+      }
+
+      @keyframes slideOut {
+        from {
+          transform: translateX(0);
+          opacity: 1;
+        }
+        to {
+          transform: translateX(100%);
+          opacity: 0;
+        }
+      }
+
+      /* Section Title */
+      .section-title {
+        font-size: 1.125rem;
+        font-weight: 600;
+        color: #1e293b;
+        margin-bottom: 1.25rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      /* Scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+
+      ::-webkit-scrollbar-track {
+        background: #f1f5f9;
+        border-radius: 10px;
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 10px;
+      }
+
+      ::-webkit-scrollbar-thumb:hover {
+        background: #94a3b8;
+      }
+
+      /* Input Group */
+      .input-group {
+        display: flex;
+        gap: 1rem;
+        align-items: flex-end;
+      }
+
+      .input-group .input-wrapper {
+        flex: 1;
+      }
+
+      .button-group {
+        display: flex;
+        gap: 0.75rem;
+        align-items: center;
+      }
+
+      @media (max-width: 768px) {
+        .input-group {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .button-group {
+          justify-content: stretch;
+        }
+
+        .btn-primary,
+        .btn-secondary {
+          flex: 1;
+          justify-content: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <div class="header sticky top-0 z-50">
+      <div class="container mx-auto px-6 py-4 max-w-7xl">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div
+              class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center"
+            >
+              <i class="fas fa-network-wired text-white text-xl"></i>
+            </div>
+            <div>
+              <h1 class="text-xl font-bold text-slate-800">
+                IP Subnet Calculator
+              </h1>
+              <p class="text-xs text-slate-500">
+                Enterprise Network Planning Tool
+              </p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 text-xs text-slate-400">
+            <i class="fas fa-shield-alt"></i>
+            <span>IPv4 Calculator</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container mx-auto px-6 py-8 max-w-7xl">
+      <!-- Input Section - FIXED ALIGNMENT -->
+      <div class="pro-card p-6 mb-6">
+        <div class="input-group">
+          <div class="input-wrapper">
+            <label class="block text-sm font-semibold text-slate-700 mb-2">
+              IP Address / CIDR
+            </label>
+            <input
+              type="text"
+              id="ipInput"
+              placeholder="192.168.1.0/24"
+              class="input-field font-mono"
+            />
+            <p class="text-xs text-slate-400 mt-2">
+              <i class="fas fa-info-circle"></i> Format: 192.168.1.0/24 or
+              10.0.0.0/16
+            </p>
+          </div>
+          <div class="button-group">
+            <button onclick="calculateSubnet()" class="btn-primary">
+              <i class="fas fa-calculator"></i> Calculate
+            </button>
+            <button onclick="clearForm()" class="btn-secondary">
+              <i class="fas fa-eraser"></i> Clear
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results Section -->
+      <div id="results" class="hidden">
+        <!-- Stats Row -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+          <div class="stat-card">
+            <div class="stat-icon bg-blue-50">
+              <i class="fas fa-tachometer-alt text-blue-600 text-xl"></i>
+            </div>
+            <p class="text-xs text-slate-500 uppercase tracking-wide mb-1">
+              Network Class
+            </p>
+            <p class="text-2xl font-bold text-slate-800" id="ipClass">-</p>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon bg-green-50">
+              <i class="fas fa-users text-green-600 text-xl"></i>
+            </div>
+            <p class="text-xs text-slate-500 uppercase tracking-wide mb-1">
+              Usable Hosts
+            </p>
+            <p class="text-2xl font-bold text-slate-800" id="usableHosts">-</p>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon bg-purple-50">
+              <i class="fas fa-shield-alt text-purple-600 text-xl"></i>
+            </div>
+            <p class="text-xs text-slate-500 uppercase tracking-wide mb-1">
+              IP Type
+            </p>
+            <div id="isPrivate">-</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon bg-orange-50">
+              <i class="fas fa-chart-line text-orange-600 text-xl"></i>
+            </div>
+            <p class="text-xs text-slate-500 uppercase tracking-wide mb-1">
+              Total IPs
+            </p>
+            <p class="text-2xl font-bold text-slate-800" id="totalHosts">-</p>
+          </div>
+        </div>
+
+        <!-- Network Details -->
+        <div class="pro-card p-6 mb-6">
+          <div class="section-title">
+            <i class="fas fa-info-circle text-blue-600"></i>
+            <span>Network Details</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="result-item">
+              <div class="result-label">Network Address</div>
+              <div class="result-value text-blue-600" id="networkAddr">-</div>
+            </div>
+            <div class="result-item">
+              <div class="result-label">Broadcast Address</div>
+              <div class="result-value text-blue-600" id="broadcastAddr">-</div>
+            </div>
+            <div class="result-item">
+              <div class="result-label">CIDR Notation</div>
+              <div class="result-value" id="cidr">-</div>
+            </div>
+            <div class="result-item">
+              <div class="result-label">Subnet Mask</div>
+              <div class="result-value font-mono text-sm" id="subnetMask">
+                -
+              </div>
+            </div>
+            <div class="result-item">
+              <div class="result-label">Wildcard Mask</div>
+              <div class="result-value font-mono text-sm" id="wildcardMask">
+                -
+              </div>
+            </div>
+            <div class="result-item">
+              <div class="result-label">IP Version</div>
+              <div class="result-value">IPv4</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Usable Range -->
+        <div class="pro-card p-6 mb-6">
+          <div class="section-title">
+            <i class="fas fa-arrow-right text-green-600"></i>
+            <span>Usable IP Range</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+              <div class="result-label text-green-700">First Usable IP</div>
+              <div
+                class="text-xl font-mono font-bold text-green-700"
+                id="firstUsable"
+              >
+                -
+              </div>
+            </div>
+            <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+              <div class="result-label text-green-700">Last Usable IP</div>
+              <div
+                class="text-xl font-mono font-bold text-green-700"
+                id="lastUsable"
+              >
+                -
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Binary View -->
+        <div class="pro-card p-6 mb-6">
+          <div class="section-title">
+            <i class="fas fa-code text-purple-600"></i>
+            <span>Binary Representation</span>
+          </div>
+          <div class="space-y-3">
+            <div>
+              <p class="text-xs text-slate-500 mb-2">IP Address (Binary)</p>
+              <div class="binary-box" id="ipBinary">-</div>
+            </div>
+            <div>
+              <p class="text-xs text-slate-500 mb-2">Subnet Mask (Binary)</p>
+              <div class="binary-box" id="maskBinary">-</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Advanced Tools -->
+        <div class="pro-card p-6">
+          <div class="flex flex-wrap gap-2 mb-6 border-b border-slate-200 pb-4">
+            <button
+              onclick="showTab('subnetting')"
+              id="tabSubnettingBtn"
+              class="tab-btn tab-active"
+            >
+              <i class="fas fa-sitemap mr-2"></i> Subnetting
+            </button>
+            <button
+              onclick="showTab('vlsm')"
+              id="tabVlsmBtn"
+              class="tab-btn tab-inactive"
+            >
+              <i class="fas fa-chart-line mr-2"></i> VLSM Calculator
+            </button>
+          </div>
+
+          <!-- Subnetting Tab -->
+          <div id="subnettingTab">
+            <div class="input-group mb-6">
+              <div class="input-wrapper">
+                <label class="block text-sm font-semibold text-slate-700 mb-2">
+                  Number of Subnets
+                </label>
+                <input
+                  type="number"
+                  id="numSubnets"
+                  placeholder="4"
+                  min="2"
+                  max="256"
+                  class="input-field w-full"
+                />
+              </div>
+              <div class="button-group">
+                <button onclick="splitSubnets()" class="btn-success">
+                  <i class="fas fa-divide mr-2"></i> Split Network
+                </button>
+              </div>
+            </div>
+            <div id="subnetResults" class="hidden">
+              <div class="mb-4">
+                <h3 class="text-sm font-semibold text-slate-700">
+                  Subnet List
+                </h3>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Network Address</th>
+                      <th>CIDR</th>
+                      <th>Usable Hosts</th>
+                      <th>IP Range</th>
+                    </tr>
+                  </thead>
+                  <tbody id="subnetTable"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- VLSM Tab -->
+          <div id="vlsmTab" class="hidden">
+            <div class="input-group mb-6">
+              <div class="input-wrapper">
+                <label class="block text-sm font-semibold text-slate-700 mb-2">
+                  Host Requirements
+                </label>
+                <input
+                  type="text"
+                  id="hostRequirements"
+                  placeholder="50, 30, 10, 5"
+                  class="input-field w-full"
+                />
+                <p class="text-xs text-slate-400 mt-2">
+                  <i class="fas fa-info-circle"></i> Enter comma-separated
+                  values: 100, 50, 25, 10
+                </p>
+              </div>
+              <div class="button-group">
+                <button onclick="calculateVLSM()" class="btn-primary">
+                  <i class="fas fa-microchip mr-2"></i> Calculate VLSM
+                </button>
+              </div>
+            </div>
+            <div id="vlsmResults" class="hidden">
+              <div class="mb-4">
+                <h3 class="text-sm font-semibold text-slate-700">
+                  VLSM Allocation Table
+                </h3>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Required Hosts</th>
+                      <th>Allocated CIDR</th>
+                      <th>Network</th>
+                      <th>Usable Hosts</th>
+                      <th>IP Range</th>
+                    </tr>
+                  </thead>
+                  <tbody id="vlsmTable"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
